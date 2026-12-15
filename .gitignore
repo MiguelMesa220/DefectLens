@@ -1,0 +1,9 @@
+.venv/
+dataset/
+mvtec_anomaly_detection.tar/
+*.tar
+*.tar.xz
+__pycache__/
+.env
+*.pth
+*.pt
