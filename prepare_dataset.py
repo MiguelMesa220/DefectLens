@@ -4,10 +4,31 @@ from pathlib import Path
 #import function from scikit-learn to randomly split images into sets whilst preserving consistent ratio of good and bad images (stratifying)
 from sklearn.model_selection import train_test_split
 
+#import the ability to use image operations from pillow
+from PIL import Image
+
+#imports transforms from torchvision so we can conver image to tensor
+from torchvision import transforms
+
+#imports models from torchvision for normalizing data
+from torchvision import models
+
 #initializes list of tuples to hold [path to an image, good/bad part label]
 images = []
 #initializes list of only seenlabels
 labels = []
+
+#pipeline to resize image, convert its data to tensor-legible form, and normalize the data
+compose = transforms.Compose([
+    #resize image
+    transforms.Resize((224, 224)), 
+
+    #convert data to tensor legible data
+    transforms.ToTensor(),
+
+    #normalize tensor data
+    transforms.Normalize(mean, sdev)
+])
 
 #first parameter: a string that is the path to a directory filled with images
 #second parameter: an int 0 or 1 to label the images good or bad
