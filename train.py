@@ -26,4 +26,12 @@ testing_loader = DataLoader(
     batch_size=32,
     shuffle=False
 )
+#.shape gives us how many dimensions something has
+#images.shape should give the tensor's dimensions: example:torch.size([32,3,224,224])
+#labels.shape should give torch.size([32])
+for images, labels in training_loader:
+    print(images.shape)
+    print(labels.shape)
+    print(labels)
+
 

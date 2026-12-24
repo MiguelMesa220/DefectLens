@@ -13,6 +13,12 @@ from torchvision import transforms
 #imports models from torchvision for normalizing data
 from torchvision import models
 
+#import ResNet18 weights for normalization via mean and sdev
+preprocess = models.ResNet18_Weights.DEFAULT.transforms()
+
+mean = preprocess.mean
+sdev = preprocess.std
+
 #initializes list of tuples to hold [path to an image, good/bad part label]
 images = []
 #initializes list of only seenlabels
@@ -80,6 +86,10 @@ validation, testing = train_test_split(
     stratify=validation_and_testing_labels
 
 )
+#-----------------------------------------------------------------------------------------------------
+#testing
+#-----------------------------------------------------------------------------------------------------
+
 #verify number of bad to good and bad percentages in a given list
 #takes advantage of the fact that bad parts are labeled 1 and good parts are labeled 0
 #sum of 1's in a list is number of bad parts, list size - bad_count is good parts

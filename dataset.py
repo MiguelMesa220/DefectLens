@@ -4,7 +4,7 @@ from PIL import Image
 #class for getting dataset, getting size and converting an image in the set to tensor 
 class InspectionDataset(Dataset):
     #initialize class object, take in image set, take in the image to tensor conversion pipeline
-    def __init_(self, image_list, compose):
+    def __init__(self, image_list, compose):
         self.image_list = image_list
         self.compose = compose
     
