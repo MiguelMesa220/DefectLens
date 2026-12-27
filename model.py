@@ -21,3 +21,51 @@ class InspectionCNN(nn.Module):
 
         #requirements for third convolutional layer of neural network
         self.conv3 = nn.Conv2d(in_channels=32, out_channels=64, kernel_size=3, stride=1, padding=1)
+
+        #reduce feature map to 1x1 value
+        self.avgpool = nn.AdaptiveAvgPool2d(output_size=1)
+
+        #flatten tensor into matrix of (32 images x 64 features)
+        self.flatten = nn.Flatten()
+
+        #fully connected classification layer
+        #take in 64 features, output 2 classifications (good or bad)
+        self.fc = nn.Linear(in_features=64, out_features=2)
+
+    #x is the input tensor, contains a batch of images
+    def forward(self, x):
+        #pass x through first convolutional layer
+        #dimensions will change from 32x3x224x224 (32 images of RGB values(3) for image of size 224x224)
+        #to 32x16x112x112 after pooling (batch of 32 images of 16 filtered images of size 112x112) 
+        x = self.conv1(x)
+
+        x = self.relu(x)
+
+        x = self.pool(x)
+
+        #second convolutional layer yields 32x32x56x56 after pooling
+        x = self.conv2(x)
+
+        x = self.relu(x)
+
+        x = self.pool(x)
+
+        #third convolutional layer yields 32x64x28x28 after pooling
+        x = self.conv3(x)
+
+        x = self.relu(x)
+
+        x = self.pool(x)
+
+        #average pooling, reduce to 32x64x1x1
+        x = self.avgpool(x)
+
+        #flatten into 32x64 matrix
+        x = self.flatten(x)
+
+        #turn into 32 images with 2 logits each, good or bad
+        x = self.fc(x)
+
+        return x
+
+         

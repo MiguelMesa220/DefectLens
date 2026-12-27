@@ -1,6 +1,7 @@
 from torch.utils.data import DataLoader
 from dataset import InspectionDataset
 from prepare_dataset import train_images, validation, testing, compose
+from model import InspectionCNN
 
 #initialize datasets for on-demand img preprocessing
 training_set = InspectionDataset(train_images, compose)
@@ -26,12 +27,22 @@ testing_loader = DataLoader(
     batch_size=32,
     shuffle=False
 )
+
+#process images, produce classification scores
+model = InspectionCNN()
+
 #.shape gives us how many dimensions something has
-#images.shape should give the tensor's dimensions: example:torch.size([32,3,224,224])
-#labels.shape should give torch.size([32])
 for images, labels in training_loader:
-    print(images.shape)
-    print(labels.shape)
-    print(labels)
+    #invoke forward() because we pass an argument
+    outputs = model(images)
+    break
+
+    #give dimensions of forward pass
+    print(outputs.shape)
+    
+    
+    
+
+
 
 
