@@ -46,7 +46,7 @@ for images, labels in training_loader:
     #32 labels, one dimensional tensor of 32 labels
     print("Labels shape:", labels.shape)
 
-    #logits give the classification scores for each image, the higher logit gives predicated class
+    #logits give the classification scores for each image, the higher logit gives predicted class
     print("Logits:", outputs)
     break
 
