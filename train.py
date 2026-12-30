@@ -12,7 +12,7 @@ training_loader = DataLoader(
     dataset = training_set,
     batch_size=32,
     #randomize training to prevent order from influencing the model
-    #we update the model's weights so we must shuffle.
+    #shuffle to reduce influence of sample order on training
     shuffle=True
 )
 
@@ -28,17 +28,35 @@ testing_loader = DataLoader(
     shuffle=False
 )
 
-#process images, produce classification scores
+#initialize neural network
 model = InspectionCNN()
 
-#.shape gives us how many dimensions something has
+#.shape gives us the dimensions of a tensor
+#training loader pulled a batch of 32 images 
 for images, labels in training_loader:
-    #invoke forward() because we pass an argument
+    #invoke forward() when we call model(images). we feed the images parameter into the neural network
     outputs = model(images)
+
+    #the input is of dimension 32x3x224x224
+    print("Input shape:", images.shape)
+
+    #dimensions of logits after forward pass, 32x2
+    print("Output shape:", outputs.shape)
+
+    #32 labels, one dimensional tensor of 32 labels
+    print("Labels shape:", labels.shape)
+
+    #logits give the classification scores for each image, the higher logit gives predicated class
+    print("Logits:", outputs)
     break
 
-    #give dimensions of forward pass
-    print(outputs.shape)
+#this gives the total parameters
+total_params = 0
+for p in model.parameters():
+    #numel gives the number of individual values in each tensor
+    total_params += p.numel()
+print(total_params)
+
     
     
     
