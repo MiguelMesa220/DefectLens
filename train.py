@@ -2,6 +2,8 @@ from torch.utils.data import DataLoader
 from dataset import InspectionDataset
 from prepare_dataset import train_images, validation, testing, compose
 from model import InspectionCNN
+from torch import nn
+
 
 #initialize datasets for on-demand img preprocessing
 training_set = InspectionDataset(train_images, compose)
@@ -31,11 +33,20 @@ testing_loader = DataLoader(
 #initialize neural network
 model = InspectionCNN()
 
+#loss function formula
+criterion = nn.CrossEntropyLoss()
+
 #.shape gives us the dimensions of a tensor
 #training loader pulled a batch of 32 images 
 for images, labels in training_loader:
+
     #invoke forward() when we call model(images). we feed the images parameter into the neural network
     outputs = model(images)
+
+    #take the logits and the original image's label and check for correctness to get loss
+    loss = criterion(outputs,labels)
+    print("Loss: ", loss.item())
+    break
 
     #the input is of dimension 32x3x224x224
     print("Input shape:", images.shape)
